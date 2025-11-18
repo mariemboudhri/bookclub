@@ -1,0 +1,101 @@
+/* src/styles/Form.css */
+.form-container {
+  max-width: 420px;
+  margin: 3rem auto;
+  padding: 2.5rem;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  border: 1px solid #f0e6d2;
+}
+
+.form-container h2 {
+  color: #6b4226;
+  margin-bottom: 1.8rem;
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.form-container input,
+.form-container textarea {
+  width: 100%;
+  padding: 14px 16px;
+  margin: 12px 0;
+  border: 1.5px solid #d4c2a3;
+  border-radius: 10px;
+  font-size: 1rem;
+  background-color: #fdf9f5;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.form-container input:focus,
+.form-container textarea:focus {
+  outline: none;
+  border-color: #6b4226;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(107, 66, 38, 0.15);
+}
+
+.form-container textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.form-container button {
+  width: 100%;
+  padding: 14px;
+  background: #6b4226;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.form-container button:hover {
+  background: #855e42;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(107, 66, 38, 0.3);
+}
+
+.form-container button:active {
+  transform: translateY(0);
+}
+
+.form-container p {
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: #7d5a3c;
+}
+
+.form-container a {
+  color: #6b4226;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.form-container a:hover {
+  color: #855e42;
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .form-container {
+    margin: 1.5rem auto;
+    padding: 2rem;
+  }
+  .form-container h2 {
+    font-size: 1.7rem;
+  }
+}
