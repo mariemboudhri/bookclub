@@ -3,30 +3,51 @@ import { useNavigate, Link } from "react-router-dom";
 import "../styles/Form.css";
 
 function RegisterForm() {
-  const [form, setForm] = useState({ username: "", email: "", password: "" });
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    password: "",
+    role: "user",
+    secretKey: ""
+  });
+
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // Vérification clé admin
+    if (form.role === "admin" && form.secretKey !== "ADMIN123") {
+      alert("Clé admin incorrecte ❌");
+      return;
+    }
+
     try {
       const res = await fetch("http://localhost:5000/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          password: form.password,
+          role: form.role      // <-- IMPORTANT
+        }),
       });
 
       const data = await res.json();
 
       if (res.ok) {
-        // Stockage du token si ton backend renvoie un token
-        if (data.token) localStorage.setItem("token", data.token);
+        alert("Compte créé avec succès 🎉");
 
-        // Stockage optionnel : userId / role si ton backend les renvoie
-        if (data.user?._id) localStorage.setItem("userId", data.user._id);
-        if (data.user?.role) localStorage.setItem("role", data.user.role);
+        // Sauvegarde du rôle
+        localStorage.setItem("role", form.role);
 
-        alert("Inscription réussie ! 🎉");
-        navigate("/welcome");
+        // Redirections
+        if (form.role === "admin") {
+          navigate("/admin");
+        } else {
+          navigate("/welcome");
+        }
       } else {
         alert(data.message || "Erreur lors de l'inscription");
       }
@@ -38,14 +59,16 @@ function RegisterForm() {
 
   return (
     <div className="form-container">
-      <h2>Inscription</h2>
+      <h2>Créer un compte</h2>
+
       <form onSubmit={handleSubmit}>
         <input
-          placeholder="Nom d'utilisateur"
-          value={form.username}
-          onChange={(e) => setForm({ ...form, username: e.target.value })}
+          placeholder="Nom complet"
+          value={form.name}
+          onChange={(e) => setForm({ ...form, name: e.target.value })}
           required
         />
+
         <input
           type="email"
           placeholder="Email"
@@ -53,6 +76,7 @@ function RegisterForm() {
           onChange={(e) => setForm({ ...form, email: e.target.value })}
           required
         />
+
         <input
           type="password"
           placeholder="Mot de passe"
@@ -60,8 +84,29 @@ function RegisterForm() {
           onChange={(e) => setForm({ ...form, password: e.target.value })}
           required
         />
-        <button type="submit">S'inscrire</button>
+
+        <select
+          value={form.role}
+          onChange={(e) => setForm({ ...form, role: e.target.value })}
+          className="select-role"
+        >
+          <option value="user">Utilisateur</option>
+          <option value="admin">Admin</option>
+        </select>
+
+        {form.role === "admin" && (
+          <input
+            type="password"
+            placeholder="Clé secrète Admin"
+            value={form.secretKey}
+            onChange={(e) => setForm({ ...form, secretKey: e.target.value })}
+            required
+          />
+        )}
+
+        <button type="submit">Créer le compte</button>
       </form>
+
       <p>
         Déjà inscrit ? <Link to="/login">Se connecter</Link>
       </p>
